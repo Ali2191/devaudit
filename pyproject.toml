@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devaudit"
+version = "1.0.0"
+description = "Checks the health of a Python project and gives it a score out of 100"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tayyab Ali" }]
+dependencies = ["click>=8.1", "rich>=13.0"]
+
+[project.urls]
+Homepage = "https://github.com/Ali2191/devaudit"
+Issues = "https://github.com/Ali2191/devaudit/issues"
+
+[project.scripts]
+devaudit = "devaudit.cli:main"
+
+# The package's files sit at the top of the repository.
+[tool.setuptools]
+packages = ["devaudit", "devaudit.checkers"]
+
+[tool.setuptools.package-dir]
+devaudit = "."
+"devaudit.checkers" = "checkers"
