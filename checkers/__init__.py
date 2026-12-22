@@ -1,1 +1,0 @@
-"""Checker modules for DevAudit."""

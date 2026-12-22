@@ -8,17 +8,23 @@ Bug reports and small pull requests are welcome. For a larger change, open an is
 git clone https://github.com/Ali2191/devaudit.git
 cd devaudit
 python3 -m venv .venv && source .venv/bin/activate
-pip install .
+pip install -e ".[dev]"
 ```
 
 ## Before you open a pull request
 
-There is no test suite yet, and adding one is a good first contribution. Run `devaudit audit .` on this repository and on another project, and check that the output makes sense.
+```sh
+ruff check .
+pytest
+devaudit audit .
+```
+
+Add a test for what you changed. `tests/conftest.py` has a `make` helper that writes a small project to disk with the files you give it.
 
 Keep each pull request to one change, and say in plain words what it does and how you tested it. Never commit real keys, tokens or personal data, including in test files.
 
 ## Adding a checker
 
-1. Create `checkers/yourcheck.py` with a `run(project_path)` function that returns a list of `CheckResult`.
-2. Register it in `checker_map` in `engine.py`, and in `CHECKER_CHOICES` and `checkers` in `cli.py`.
-3. Use one of the existing categories (Structure, Security, Quality, Testing, Docs), so it counts in the category scores.
+1. Create `devaudit/checkers/yourcheck.py` with a `run(project)` function that returns a list of `CheckResult`. `project.files`, `project.text(name)` and `project.tree(name)` give you the files.
+2. Add it to `CHECKERS` in `devaudit/checkers/__init__.py`. The command and its `--skip` option pick it up from there.
+3. Use one of the categories in `scorer.py`, and set `max_points` so the category score is right.

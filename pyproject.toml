@@ -1,28 +1,47 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "devaudit"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Checks the health of a Python project and gives it a score out of 100"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Tayyab Ali" }]
-dependencies = ["click>=8.1", "rich>=13.0"]
+keywords = ["audit", "code-quality", "linter", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["click>=8.1", "rich>=13.0", "tomli>=2.0; python_version < '3.11'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
 
 [project.urls]
 Homepage = "https://github.com/Ali2191/devaudit"
 Issues = "https://github.com/Ali2191/devaudit/issues"
+Changelog = "https://github.com/Ali2191/devaudit/blob/main/CHANGELOG.md"
 
 [project.scripts]
 devaudit = "devaudit.cli:main"
 
-# The package's files sit at the top of the repository.
 [tool.setuptools]
 packages = ["devaudit", "devaudit.checkers"]
 
-[tool.setuptools.package-dir]
-devaudit = "."
-"devaudit.checkers" = "checkers"
+[tool.setuptools.dynamic]
+version = { attr = "devaudit.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
